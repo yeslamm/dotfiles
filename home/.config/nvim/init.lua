@@ -50,6 +50,8 @@ local map = vim.keymap.set
 map('n', '<leader>w', '<cmd>w<CR>')
 map('n', '<leader>q', '<cmd>q<CR>')
 
+map('t', '<Esc><Esc>', '<C-\\><C-n>')
+
 map({ 'n', 'x' }, '<leader>y', '"+y')
 map('n', '<leader>Y', '"+y$')
 map({ 'n', 'x' }, '<leader>p', '"+p')
@@ -325,8 +327,8 @@ conform.setup {
         html = { 'prettier' },
     },
 }
-map({ 'n', 'x' }, '<leader>F', function()
-    conform.format { async = true }
+map({ 'n', 'x' }, '<leader>f', function()
+    conform.format { async = true, lsp_format = 'fallback' }
 end)
 
 require('render-markdown').setup {
