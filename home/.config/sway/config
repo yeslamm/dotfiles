@@ -62,6 +62,32 @@ client.focused_inactive   #363636   #262626   #b6b8bb   #363636   #363636
 client.unfocused          #363636   #161616   #6f6f6f   #161616   #363636
 client.urgent             #ee5396   #262626   #ee5396   #ee5396   #ee5396
 
+bar {
+    position bottom
+    output eDP-1
+    mode hide
+    modifier none
+
+    status_command ~/.config/sway/status.sh
+    pango_markup enabled
+    workspace_min_width 24
+    tray_output none
+
+    font JetBrainsMono NF
+
+    colors {
+        background         #161616
+        statusline         #dfdfe0
+        separator          #363636
+
+        focused_workspace  #78a9ff #262626 #dfdfe0
+        active_workspace   #363636 #262626 #b6b8bb
+        inactive_workspace #363636 #161616 #6f6f6f
+        urgent_workspace   #ee5396 #262626 #ee5396
+        binding_mode       #363636 #161616 #be95ff
+    }
+}
+
 seat * xcursor_theme capitaine-cursors-light 32
 
 # --- Window Rules ---
@@ -86,8 +112,9 @@ bindsym --to-code $mod+d exec fuzzel
 
 bindsym --to-code $mod+y exec $term yazi
 bindsym --to-code $mod+Shift+y exec $fterm yazi
-bindsym --to-code $mod+b exec $term btop
-bindsym --to-code $mod+Shift+b exec $fterm btop
+
+bindsym --to-code $mod+m exec $term btop
+bindsym --to-code $mod+Shift+m exec $fterm btop
 
 bindsym --to-code $mod+q kill
 bindsym --to-code $mod+Shift+r reload
@@ -112,8 +139,9 @@ bindsym --to-code $mod+Control+Shift+j resize grow   height 5 px
 bindsym --to-code $mod+Control+Shift+k resize shrink height 5 px
 bindsym --to-code $mod+Control+Shift+l resize grow   width  5 px
 
-bindsym --to-code $mod+w layout tabbed
 bindsym --to-code $mod+e layout toggle split
+bindsym --to-code $mod+w layout tabbed
+bindsym --to-code $mod+Shift+w layout stacking
 bindsym --to-code $mod+apostrophe split h
 bindsym --to-code $mod+semicolon split v
 bindsym --to-code $mod+Shift+apostrophe split none
@@ -183,8 +211,6 @@ bindsym --to-code --locked $mod+bracketleft exec osd brightness down
 bindsym --to-code $mod+n exec makoctl dismiss
 bindsym --to-code $mod+Shift+n exec makoctl invoke
 
-bindsym --to-code $mod+i exec pkill -x swayidle && $msg_idle "IDLE: OFF" || (swayidle -w & $msg_idle "IDLE: ON")
-
 bindsym --to-code $mod+v exec swaymsg '[app_id="float_clip"] kill' || $term --app-id=float_clip clipfzf
 bindsym --to-code $mod+p exec swaymsg '[app_id="float_pulse"] scratchpad show' || $term --app-id=float_pulse pulsemixer
 
@@ -196,6 +222,8 @@ bindsym --release $mod+Print exec screenshot region
 bindsym $mod+Shift+Print exec screenshot fullscreen
 bindsym $mod+Control+Print exec screenshot window
 
+bindsym --to-code $mod+b bar hidden_state toggle
+
 # --- Modes ---
 
 bindsym --to-code $mod+x mode "EXEC"
@@ -206,8 +234,8 @@ mode "EXEC" {
     bindsym --to-code Shift+p exec systemctl poweroff; mode "default"
     bindsym --to-code Shift+e exec swaymsg exit; mode "default"
 
+    bindsym --to-code i exec pkill -x swayidle && $msg_idle "IDLE: OFF" || (swayidle -w & $msg_idle "IDLE: ON"); mode "default" 
     bindsym --to-code n exec pkill -x wlsunset && $msg_blue "Bluelight: OFF" || ($wlsunset & $msg_blue "Bluelight: ON"); mode "default"
-    bindsym --to-code w exec pkill -SIGUSR1 -x waybar; mode "default"
 
     bindsym --to-code 1 exec powerprofilesctl set power-saver && $msg_asus "Profile: Power Saver"; mode "default"
     bindsym --to-code 2 exec powerprofilesctl set balanced && $msg_asus "Profile: Balanced"; mode "default"
@@ -244,8 +272,8 @@ exec playerctld daemon
 exec wl-paste -t text  -w cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
 exec wl-paste -t image -w cliphist -db-path "$XDG_RUNTIME_DIR/cliphist.db" store
 
-exec_always pkill -SIGUSR2 -x waybar || (sleep 0.5 && waybar)
-
 # --- Includes ---
 
 include ~/.config/sway/local.conf
+
+# vim: filetype=swayconfig
