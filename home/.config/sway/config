@@ -9,7 +9,6 @@ set $msg_idle $notify:idle -t 1000
 set $msg_asus $notify:asus -t 1000
 set $msg_blue $notify:bluelight -t 1200
 
-set $gschema org.gnome.desktop.interface
 set $wlsunset wlsunset -t 5500 -S 06:00 -s 16:30
 
 # --- Output & Input ---
@@ -48,7 +47,7 @@ bindswitch --locked lid:on exec pgrep -x swaylock >/dev/null || swaylock -f
 
 default_border pixel 1
 default_floating_border normal 1
-floating_maximum_size 1850 x 1100
+floating_maximum_size 1800 x 1100
 smart_borders on
 
 font JetBrainsMono NF, Vazirmatn semi-bold 12
@@ -61,32 +60,6 @@ client.focused_tab_title  #363636   #262626   #78a9ff
 client.focused_inactive   #363636   #262626   #b6b8bb   #363636   #363636
 client.unfocused          #363636   #161616   #6f6f6f   #161616   #363636
 client.urgent             #ee5396   #262626   #ee5396   #ee5396   #ee5396
-
-bar {
-    position bottom
-    output eDP-1
-    mode hide
-    modifier none
-
-    status_command ~/.config/sway/status.sh
-    pango_markup enabled
-    workspace_min_width 24
-    tray_output none
-
-    font JetBrainsMono NF
-
-    colors {
-        background         #161616
-        statusline         #dfdfe0
-        separator          #363636
-
-        focused_workspace  #78a9ff #262626 #dfdfe0
-        active_workspace   #363636 #262626 #b6b8bb
-        inactive_workspace #363636 #161616 #6f6f6f
-        urgent_workspace   #ee5396 #262626 #ee5396
-        binding_mode       #363636 #161616 #be95ff
-    }
-}
 
 seat * xcursor_theme capitaine-cursors-light 32
 
@@ -104,20 +77,14 @@ for_window [all] inhibit_idle fullscreen
 
 # --- Keybindings ---
 
-floating_modifier $mod normal
-
 bindsym $mod+Return exec $term
 bindsym $mod+Shift+Return exec $fterm
 bindsym --to-code $mod+d exec fuzzel
 
-bindsym --to-code $mod+y exec $term yazi
-bindsym --to-code $mod+Shift+y exec $fterm yazi
-
-bindsym --to-code $mod+m exec $term btop
-bindsym --to-code $mod+Shift+m exec $fterm btop
+floating_modifier $mod normal
 
 bindsym --to-code $mod+q kill
-bindsym --to-code $mod+Shift+r reload
+bindsym --to-code $mod+r reload
 
 bindsym --to-code $mod+h focus left
 bindsym --to-code $mod+j focus down
@@ -133,11 +100,6 @@ bindsym --to-code $mod+Control+h resize shrink width  40 px
 bindsym --to-code $mod+Control+j resize grow   height 40 px
 bindsym --to-code $mod+Control+k resize shrink height 40 px
 bindsym --to-code $mod+Control+l resize grow   width  40 px
-
-bindsym --to-code $mod+Control+Shift+h resize shrink width  5 px
-bindsym --to-code $mod+Control+Shift+j resize grow   height 5 px
-bindsym --to-code $mod+Control+Shift+k resize shrink height 5 px
-bindsym --to-code $mod+Control+Shift+l resize grow   width  5 px
 
 bindsym --to-code $mod+e layout toggle split
 bindsym --to-code $mod+w layout tabbed
@@ -222,8 +184,6 @@ bindsym --release $mod+Print exec screenshot region
 bindsym $mod+Shift+Print exec screenshot fullscreen
 bindsym $mod+Control+Print exec screenshot window
 
-bindsym --to-code $mod+b bar hidden_state toggle
-
 # --- Modes ---
 
 bindsym --to-code $mod+x mode "EXEC"
@@ -252,14 +212,6 @@ mode "EXEC" {
 # Session & environment
 exec dbus-update-activation-environment --systemd DISPLAY SWAYSOCK WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XCURSOR_THEME XCURSOR_SIZE
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
-
-# GTK settings
-exec gsettings set $gschema gtk-theme 'adw-gtk3-dark'
-exec gsettings set $gschema color-scheme 'prefer-dark'
-exec gsettings set $gschema icon-theme 'Papirus-Dark'
-exec gsettings set $gschema font-name 'Adwaita Sans 11'
-exec gsettings set $gschema cursor-theme 'capitaine-cursors-light'
-exec gsettings set $gschema cursor-size 32
 
 # Daemons & UI
 exec keyd-application-mapper

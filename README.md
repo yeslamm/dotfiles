@@ -10,7 +10,7 @@ My Arch + sway laptop setup.
 ```bash
 # sway
 yay -S --needed \
-  sway swaybg swayidle swaylock waybar foot fuzzel mako libnotify \
+  sway swaybg swayidle swaylock foot fuzzel mako wob libnotify \
   wl-clipboard cliphist chafa grim slurp satty wayfreeze-git jq \
   wlsunset wayland-pipewire-idle-inhibit playerctl brightnessctl pulsemixer \
   polkit-gnome xdg-utils xdg-desktop-portal-gtk xdg-desktop-portal-wlr \
@@ -47,6 +47,7 @@ Or step by step:
 ```bash
 make system # 1.
 make stow   # 2.
+make theme  # 3.
 ```
 
 ## Local config
