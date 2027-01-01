@@ -1,22 +1,29 @@
 layer=overlay
+width=300
+height=200
+padding=10
+margin=10
+outer-margin=0,0,10,0
 
 font=JetBrainsMono Nerd Font, Vazirmatn Bold 12
-
-width=350
-height=600
-padding=10
-
 background-color=#161616
 text-color=#dfdfe0
 border-color=#363636
 border-size=1
 progress-color=over #78a9ff
+icons=0
 
 default-timeout=3000
-
+max-visible=3
 on-button-middle=dismiss-all
 
 [urgency=critical]
 text-color=#ee5396
 border-color=#ee5396
 default-timeout=0
+
+[category=hud]
+width=220
+anchor=bottom-center
+text-alignment=center
+history=0
